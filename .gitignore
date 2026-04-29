@@ -1,16 +1,1 @@
 /.qodo
-node_modules/
-dist/
-coverage/
-*.log
-.env
-.env.*
-!.env.example
-
-# SQLite runtime files
-Time-off Microservice/database.sqlite
-Time-off Microservice/*.sqlite
-Time-off Microservice/*.sqlite-journal
-
-.DS_Store
-Thumbs.db

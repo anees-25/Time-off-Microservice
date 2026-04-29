@@ -18,5 +18,6 @@ export declare class TimeOffService {
         success: boolean;
         processed: number;
     }>;
+    private executeInTransaction;
     private isOlderThanOneHour;
 }

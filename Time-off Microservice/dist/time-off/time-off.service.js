@@ -55,8 +55,11 @@ let TimeOffService = class TimeOffService {
         return saved;
     }
     async requestTimeOff(employeeId, locationId, days) {
-        return this.dataSource.transaction(async (manager) => {
-            let localRecord = await manager.findOne(time_off_balance_entity_1.TimeOffBalance, {
+        const queryRunner = this.dataSource.createQueryRunner();
+        await queryRunner.connect();
+        await queryRunner.startTransaction();
+        try {
+            let localRecord = await queryRunner.manager.findOne(time_off_balance_entity_1.TimeOffBalance, {
                 where: { employeeId, locationId },
             });
             const mustRefresh = !localRecord ||
@@ -70,7 +73,7 @@ let TimeOffService = class TimeOffService {
                         upstream: synced.error,
                     });
                 }
-                localRecord = await manager.save(time_off_balance_entity_1.TimeOffBalance, {
+                localRecord = await queryRunner.manager.save(time_off_balance_entity_1.TimeOffBalance, {
                     ...(localRecord ?? {}),
                     employeeId,
                     locationId,
@@ -93,25 +96,33 @@ let TimeOffService = class TimeOffService {
             }
             localRecord.balance = Number(localRecord.balance) - Number(days);
             localRecord.lastSyncedAt = new Date();
-            const updated = await manager.save(time_off_balance_entity_1.TimeOffBalance, localRecord);
+            const updated = await queryRunner.manager.save(time_off_balance_entity_1.TimeOffBalance, localRecord);
+            await queryRunner.commitTransaction();
             return {
                 success: true,
                 message: 'Time-off request approved',
                 balance: updated,
             };
-        });
+        }
+        catch (error) {
+            await queryRunner.rollbackTransaction();
+            throw error;
+        }
+        finally {
+            await queryRunner.release();
+        }
     }
     async processBatchUpdate(balances) {
-        return this.dataSource.transaction(async (manager) => {
+        return this.executeInTransaction(async (queryRunner) => {
             const updatedRecords = [];
             for (const item of balances) {
-                const existing = await manager.findOne(time_off_balance_entity_1.TimeOffBalance, {
+                const existing = await queryRunner.manager.findOne(time_off_balance_entity_1.TimeOffBalance, {
                     where: {
                         employeeId: item.employeeId,
                         locationId: item.locationId,
                     },
                 });
-                const saved = await manager.save(time_off_balance_entity_1.TimeOffBalance, {
+                const saved = await queryRunner.manager.save(time_off_balance_entity_1.TimeOffBalance, {
                     ...(existing ?? {}),
                     employeeId: item.employeeId,
                     locationId: item.locationId,
@@ -125,6 +136,23 @@ let TimeOffService = class TimeOffService {
                 processed: updatedRecords.length,
             };
         });
+    }
+    async executeInTransaction(operation) {
+        const queryRunner = this.dataSource.createQueryRunner();
+        await queryRunner.connect();
+        await queryRunner.startTransaction();
+        try {
+            const result = await operation(queryRunner);
+            await queryRunner.commitTransaction();
+            return result;
+        }
+        catch (error) {
+            await queryRunner.rollbackTransaction();
+            throw error;
+        }
+        finally {
+            await queryRunner.release();
+        }
     }
     isOlderThanOneHour(timestamp) {
         return Date.now() - new Date(timestamp).getTime() > this.cacheTtlMs;

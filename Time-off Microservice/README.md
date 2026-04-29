@@ -71,3 +71,102 @@ npm run test:cov
 - Database: SQLite (`database.sqlite`)
 - ORM: TypeORM with `synchronize: true` for rapid assessment development
 - Validation: global `ValidationPipe` with whitelist/transform enabled
+
+## Run Manual
+
+Use this section 
+
+### 1) Extract and open project
+
+1. Extract the submitted `.zip` file.
+2. Open terminal in the extracted folder (`Time-off Microservice`).
+
+### 2) Install dependencies
+
+```bash
+npm install
+```
+
+If PowerShell blocks npm scripts on your machine, use:
+
+```powershell
+.\setup.cmd
+```
+
+### 3) Run the service
+
+```bash
+npm run start:dev
+```
+
+If PowerShell blocks npm scripts:
+
+```powershell
+.\run-dev.cmd
+```
+
+Expected startup result:
+
+- Nest app starts on port `3000`
+- Logs show mapped routes and "Nest application successfully started"
+
+### 4) Quick API verification
+
+Health check:
+
+```bash
+curl http://localhost:3000/mock-hcm/health
+```
+
+Expected response:
+
+```json
+{"status":"ok","system":"mock-hcm"}
+```
+
+Get balance:
+
+```bash
+curl "http://localhost:3000/time-off/balance?employeeId=E001&locationId=LHR"
+```
+
+Request time off:
+
+```bash
+curl -X POST http://localhost:3000/time-off/request -H "Content-Type: application/json" -d "{\"employeeId\":\"E001\",\"locationId\":\"LHR\",\"days\":1}"
+```
+
+Batch sync webhook:
+
+```bash
+curl -X POST http://localhost:3000/time-off/webhook/batch -H "Content-Type: application/json" -d "{\"balances\":[{\"employeeId\":\"E001\",\"locationId\":\"LHR\",\"balance\":12}]}"
+```
+
+### 5) Run tests
+
+Unit tests:
+
+```bash
+npm run test
+```
+
+Coverage:
+
+```bash
+npm run test:cov
+```
+
+### 6) Build verification
+
+```bash
+npm run build
+```
+
+### 7) Troubleshooting
+
+- `EADDRINUSE: 3000 already in use`
+  - Stop the process using port `3000`, then rerun `npm run start:dev`.
+- PowerShell script policy blocks `npm`
+  - Use `.\setup.cmd` and `.\run-dev.cmd`.
+- Missing dependencies
+  - Re-run `npm install`.

@@ -1,0 +1,99 @@
+First Prompt:
+
+
+Project: Rentify - Commercial Rental Platform (Split-Auth Model)
+
+Core Objective
+
+Build a professional multi-page rental site for my city in Azad Kashmir. 
+
+Technical References Please analyze the UI components and layout of these repositories to guide the build: 
+1. https://github.com/aelassas/bookcars 
+2. https://github.com/jeevan-aj/Rent-a-Ride
+
+User Roles & Permissions (CRITICAL)
+
+1. Customers (Public): NO login required. They can browse all pages and submit booking forms.
+
+2. Vendors/Suppliers: MUST sign up/login to access a private dashboard. They can only add, edit, or delete their own vehicles and see leads for their own cars.
+
+3. Super Admin: Access to a master dashboard to manage all vendors, all vehicles, and all site settings.
+
+Website Structure
+
+1. Public Pages (No Auth):
+
+   - Landing Page: Hero search and category highlights.
+
+   - Fleet Gallery: Filterable list (Sedan, SUV, Hatchback). Prices in "Rs."
+
+   - Booking Form: Captures Name and Phone; saves to 'leads' table.
+
+2. Authenticated Pages (Login Required):
+
+   - /login: Single login page for both Vendors and Admins.
+
+   - /dashboard: Vendor-specific view to manage their fleet and view incoming leads.
+
+   - /admin: Super Admin view to approve/verify Vendors.
+
+Tech Stack & Data
+
+- Frontend: React + Tailwind (via Lovable).
+
+- Backend: Supabase Auth (for Vendors/Admin) and Supabase Database.
+
+- Data Model: - 'profiles' table (id, role: 'admin' or 'vendor').
+
+  - 'vehicles' table (linked to vendor_id).
+
+  - 'bookings' table (linked to vehicle_id).
+
+
+Second Prompt: (For the Designing)
+
+Act as a Senior Frontend Engineer: Transform Rentify into a Premium 3D Experience
+
+1. UI/UX Overhaul (Advanced Aesthetics)
+
+- Style: Use a "Dark Mode Luxury" or "Glassmorphism" aesthetic. 
+
+- Hero Section: Create a high-end animated hero inspired by Unicorn Studio. Use a "Remix" style with a mesh gradient background that moves slowly. 
+
+- Animations: Implement Framer Motion for scroll reveals. When scrolling to categories, the car cards should "float" in with a slight 3D tilt effect.
+
+- Typography: Use a premium Sans-Serif font (like Inter or Montserrat) with bold headings and wide letter spacing for a "Unicorn" feel.
+
+2. Missing Logic & Data
+
+- Seed Data (CRITICAL): Automatically create 10 sample vehicles in the database so the categories are NOT empty. Include:
+
+  - 3 Sedans (Civic, Corolla, City) - Rs. 6,000/day
+
+  - 3 SUVs (Sportage, Fortuner, Revo) - Rs. 15,000/day
+
+  - 2 Hatchbacks (Alto, Cultus) - Rs. 4,000/day
+
+- Category Navigation: When a user clicks "SUV" on the home page, it must navigate to the Fleet page and automatically apply the SUV filter.
+
+3. Page Structure Expansion
+
+Expand the site to include these specific pages:
+
+- Home: Featured deals, animated category icons, and a "Top Rated" section.
+
+- Fleet: High-performance grid with a "Sticky" sidebar for filters.
+
+- About Us: A story about Rentify serving Azad Kashmir.
+
+- Contact: Integrated Google Map placeholder and a WhatsApp floating button.
+
+- Admin/Vendor Portal: Update the Navigation Bar to show "Admin Dashboard" ONLY if the logged-in user has the admin role.
+
+4. Visual Reference
+
+Emulate the layout seen in the BookCars Wiki (https://github.com/aelassas/bookcars/wiki/Overview). Specifically:
+
+- The Search Box should be a floating "Island" over the Hero Image.
+
+- Car Cards must show: Transmission, Fuel Type, and "Rs." price in a prominent badge.

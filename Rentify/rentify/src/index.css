@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 15% 8%;
+    --foreground: 220 15% 95%;
+
+    --card: 230 15% 12%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 230 15% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 250 80% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 95% 55%;
+    --secondary-foreground: 230 15% 8%;
+
+    --muted: 230 12% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 40 95% 55%;
+    --accent-foreground: 230 15% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 12% 20%;
+    --input: 230 12% 20%;
+    --ring: 250 80% 62%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 230 18% 6%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 40 95% 55%;
+    --sidebar-primary-foreground: 230 15% 8%;
+    --sidebar-accent: 230 15% 15%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 230 12% 16%;
+    --sidebar-ring: 250 80% 62%;
+
+    /* Custom tokens */
+    --glass-bg: hsl(230 15% 12% / 0.6);
+    --glass-border: hsl(220 15% 95% / 0.08);
+    --glass-shadow: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --card-shadow: 0 4px 24px -4px hsl(0 0% 0% / 0.3);
+    --card-shadow-hover: 0 20px 60px -12px hsl(250 80% 62% / 0.2);
+    --glow-primary: 0 0 40px hsl(250 80% 62% / 0.3);
+    --glow-accent: 0 0 40px hsl(40 95% 55% / 0.3);
+
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  /* Light mode override if needed - keeping dark as default */
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 220 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+    --primary: 250 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 95% 55%;
+    --secondary-foreground: 220 25% 10%;
+    --muted: 210 15% 93%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 40 95% 55%;
+    --accent-foreground: 220 25% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 250 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .glass-strong {
+    background: hsl(230 15% 12% / 0.85);
+    border: 1px solid hsl(220 15% 95% / 0.12);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(250 80% 62%), hsl(40 95% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .commission-gold {
+    color: hsl(45 90% 60%);
+  }
+  .commission-gold-bg {
+    background: hsl(45 90% 60% / 0.1);
+    border: 1px solid hsl(45 90% 60% / 0.2);
+  }
+  .text-gradient-purple {
+    background: linear-gradient(135deg, hsl(250 80% 62%), hsl(280 70% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .mesh-gradient {
+    background: 
+      radial-gradient(ellipse at 20% 50%, hsl(250 80% 62% / 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, hsl(280 70% 60% / 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 40% 80%, hsl(40 95% 55% / 0.08) 0%, transparent 50%),
+      hsl(230 15% 8%);
+  }
+}
+
+/* Mesh gradient animation for hero */
+@keyframes meshMove {
+  0%, 100% {
+    background-position: 0% 50%, 100% 0%, 50% 100%;
+  }
+  25% {
+    background-position: 30% 30%, 70% 40%, 20% 60%;
+  }
+  50% {
+    background-position: 60% 60%, 40% 70%, 80% 30%;
+  }
+  75% {
+    background-position: 40% 80%, 60% 20%, 50% 70%;
+  }
+}
+
+.mesh-animated {
+  background: 
+    radial-gradient(ellipse 600px 400px at 20% 50%, hsl(250 80% 62% / 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 80% 20%, hsl(280 70% 60% / 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 40% 80%, hsl(40 95% 55% / 0.1) 0%, transparent 70%),
+    hsl(230 15% 8%);
+  background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+  animation: meshMove 20s ease-in-out infinite;
+}
+
+/* Neon beam border animation */
+@keyframes neonBeam {
+  0% { 
+    background-position: 0% 0%; 
+    opacity: 1;
+  }
+  21.4% { 
+    background-position: 200% 0%; 
+    opacity: 1;
+  }
+  42.8% { 
+    background-position: 400% 0%; 
+    opacity: 1;
+  }
+  42.9% {
+    opacity: 0;
+  }
+  99.9% {
+    opacity: 0;
+    background-position: 0% 0%;
+  }
+  100% { 
+    background-position: 0% 0%; 
+    opacity: 1;
+  }
+}
+
+.neon-border-btn {
+  position: relative;
+  z-index: 0;
+}
+
+.neon-border-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    hsl(250 80% 62% / 0.2),
+    hsl(250 80% 70%),
+    hsl(280 70% 65%),
+    hsl(40 95% 55%),
+    hsl(250 80% 70%),
+    hsl(250 80% 62% / 0.2)
+  );
+  background-size: 400% 100%;
+  animation: neonBeam 35s linear infinite;
+  z-index: -1;
+}
+
+.neon-border-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: hsl(var(--primary));
+  z-index: -1;
+}
